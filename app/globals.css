@@ -1,0 +1,15 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base { html{scroll-behavior:smooth} body{@apply bg-ivory text-deep font-sans antialiased} h1,h2,h3{@apply font-serif}
+  :focus-visible{outline:3px solid #D6A443;outline-offset:3px} }
+@layer components {
+  .btn{@apply inline-flex h-12 items-center justify-center rounded-lg px-6 text-sm font-semibold transition duration-300 hover:-translate-y-0.5}
+  .btn-primary{@apply bg-deep text-ivory shadow-soft hover:bg-gold hover:text-deep}
+  .btn-ghost{@apply border border-deep/25 hover:border-gold}
+  .btn-gold{@apply bg-gold text-deep hover:bg-ivory}
+  .wrap{@apply mx-auto max-w-6xl px-5 md:px-10}
+  .gold-rule::after{content:"";@apply mt-4 block h-[3px] w-12 rounded bg-gold}
+  .field{@apply w-full rounded-xl border border-deep/25 bg-white px-4 py-3 outline-none transition focus:border-deep focus:ring-4 focus:ring-gold/35}
+}
+@keyframes zoom{to{transform:scale(1.12)}}
+.hero-zoom{animation:zoom 26s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.hero-zoom{animation:none}*{scroll-behavior:auto!important}}
